@@ -65,6 +65,12 @@ app.use(
   })
 );
 app.use(
+  "/tokeninfo",
+  proxyOptions("https://oauth2.googleapis.com", {
+    pathRewrite: (_path, req) => req.originalUrl,
+  })
+);
+app.use(
   "/oauth2/v3/userinfo",
   proxyOptions("https://www.googleapis.com", {
     pathRewrite: (_path, req) => req.originalUrl,
